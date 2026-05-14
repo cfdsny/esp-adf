@@ -42,7 +42,7 @@ static void task_send(void *pv)
     int buf[3] = {0};
     int i = 0x33;
     while (1) {
-        vTaskDelay(5000 / portTICK_RATE_MS);
+        vTaskDelay(5000 / portTICK_PERIOD_MS);
         memset(&buf, i++, sizeof(buf));
         esp_event_cast_broadcasting(broadcast, &buf);
         printf("%s, i = %x, count=%x\r\n", __func__, i, esp_event_cast_get_count(broadcast));
@@ -54,7 +54,7 @@ static void task_send(void *pv)
 static void task_recv0(void *pv)
 {
     esp_event_cast_handle_t broadcast = (esp_event_cast_handle_t)pv;
-    xQueueHandle que = xQueueCreate(3, 12);
+    QueueHandle_t que = xQueueCreate(3, 12);
 
     int buf[3] = {0};
     while (buf[0] != (500)) {
@@ -70,7 +70,7 @@ static void task_recv0(void *pv)
 static void task_recv1(void *pv)
 {
     esp_event_cast_handle_t broadcast = (esp_event_cast_handle_t)pv;
-    xQueueHandle que = xQueueCreate(3, 12);
+    QueueHandle_t que = xQueueCreate(3, 12);
     esp_event_cast_register(broadcast, que);
     int buf[3] = {0};
     while (buf[0] != (50)) {
@@ -85,7 +85,7 @@ static void task_recv1(void *pv)
 static void task_recv2(void *pv)
 {
     esp_event_cast_handle_t broadcast = (esp_event_cast_handle_t)pv;
-    xQueueHandle que = xQueueCreate(3, 12);
+    QueueHandle_t que = xQueueCreate(3, 12);
     esp_event_cast_register(broadcast, que);
     int buf[3] = {0};
     while (buf[0] != (50)) {
@@ -100,7 +100,7 @@ static void task_recv2(void *pv)
 static void task_recv3(void *pv)
 {
     esp_event_cast_handle_t broadcast = (esp_event_cast_handle_t)pv;
-    xQueueHandle que = xQueueCreate(3, 12);
+    QueueHandle_t que = xQueueCreate(3, 12);
     esp_event_cast_register(broadcast, que);
     int buf[3] = {0};
     while (buf[0] != (50)) {
@@ -115,7 +115,7 @@ static void task_recv3(void *pv)
 static void task_recv4(void *pv)
 {
     esp_event_cast_handle_t broadcast = (esp_event_cast_handle_t)pv;
-    xQueueHandle que = xQueueCreate(3, 12);
+    QueueHandle_t que = xQueueCreate(3, 12);
     esp_event_cast_register(broadcast, que);
     int buf[3] = {0};
     while (buf[0] != (50)) {
@@ -138,7 +138,7 @@ TEST_CASE("create and destroy", "[esp_event_cast]")
     }
     AUDIO_MEM_SHOW(TAG);
 
-    xQueueHandle que_handle[TEST_QUEUE_NUMBER];
+    QueueHandle_t que_handle[TEST_QUEUE_NUMBER];
     for (int i = 0; i < TEST_QUEUE_NUMBER; ++i) {
         que_handle[i] = xQueueCreate(3, 12);
     }
@@ -162,7 +162,7 @@ TEST_CASE("register and unregister", "[esp_event_cast]")
     ESP_LOGI(TAG, "[✓] setup Wi-Fi and SDcard");
     AUDIO_MEM_SHOW(TAG);
     esp_event_cast_handle_t broadcast = NULL;
-    xQueueHandle que_handle[TEST_QUEUE_NUMBER];
+    QueueHandle_t que_handle[TEST_QUEUE_NUMBER];
     for (int i = 0; i < TEST_QUEUE_NUMBER; ++i) {
         que_handle[i] = xQueueCreate(3, 12);
     }
@@ -218,7 +218,7 @@ TEST_CASE("broadcasting from task and receiver", "[esp_event_cast]")
 
     int buf[3] = {0};
     for (int i = 20; i <= 50; ++i) {
-        vTaskDelay(1000 / portTICK_RATE_MS);
+        vTaskDelay(1000 / portTICK_PERIOD_MS);
         buf[0] = i;
         buf[1] = i;
         buf[2] = i;
@@ -246,7 +246,7 @@ TEST_CASE("Received data in real time", "[esp_event_cast]")
 
     int buf[3] = {0};
     for (int i = 1; i <= 500; ++i) {
-        // vTaskDelay(1000 / portTICK_RATE_MS);
+        // vTaskDelay(1000 / portTICK_PERIOD_MS);
         buf[0] = i;
         buf[1] = i;
         buf[2] = i;

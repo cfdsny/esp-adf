@@ -37,7 +37,7 @@ static const char *TAG = "AUDIO_THREAD";
 #if (ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 0, 0))
 #define TASK_HANDLE_T TaskHandle_t
 #else
-#define TASK_HANDLE_T xTaskHandle
+#define TASK_HANDLE_T TaskHandle_t
 #endif
 
 BaseType_t __attribute__((weak)) xTaskCreateRestrictedPinnedToCore(const TaskParameters_t *const pxTaskDefinition, TaskHandle_t *pxCreatedTask, const BaseType_t xCoreID)

@@ -161,4 +161,11 @@ set(COMPONENT_SRCS
 )
 endif()
 
+if (NOT COMPONENT_SRCS)
+message(STATUS "No stock audio_board selected; using generic Kconfig-driven board pins")
+set(COMPONENT_SRCS
+./generic_board_pins_config.c
+)
+endif()
+
 register_component()

@@ -36,7 +36,7 @@
 
 #include "audio_thread.h"
 
-static xQueueHandle que = NULL;
+static QueueHandle_t que = NULL;
 
 static esp_err_t delay(void *instance, action_arg_t *arg, action_result_t *result)
 {

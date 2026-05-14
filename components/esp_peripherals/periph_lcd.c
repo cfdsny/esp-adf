@@ -24,7 +24,6 @@
 
 #include <string.h>
 #include "esp_log.h"
-#include "board.h"
 #include "audio_mem.h"
 #include "audio_sys.h"
 #include "audio_idf_version.h"

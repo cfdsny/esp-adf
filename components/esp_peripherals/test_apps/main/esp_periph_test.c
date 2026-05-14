@@ -87,7 +87,7 @@ TEST_CASE("adc button test", "[peripherals]")
 {
     AUDIO_MEM_SHOW(TAG);
     periph_adc_button_test();
-    vTaskDelay(1000 / portTICK_RATE_MS);
+    vTaskDelay(1000 / portTICK_PERIOD_MS);
     AUDIO_MEM_SHOW(TAG);
 }
 
@@ -107,6 +107,6 @@ TEST_CASE("esp_periph memory test", "[peripherals]")
         ESP_LOGI(TAG, "Destroy ADC button to peripherals");
         TEST_ASSERT_FALSE(esp_periph_destroy(adc_btn_handle));
     }
-    vTaskDelay(1000 / portTICK_RATE_MS);
+    vTaskDelay(1000 / portTICK_PERIOD_MS);
     AUDIO_MEM_SHOW(TAG);
 }

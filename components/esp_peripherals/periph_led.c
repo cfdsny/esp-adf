@@ -136,7 +136,7 @@ static periph_led_channel_t *_find_led_channel(periph_led_t *periph_led, int gpi
     return ch;
 }
 
-static void led_timer_handler(xTimerHandle tmr)
+static void led_timer_handler(TimerHandle_t tmr)
 {
     esp_periph_handle_t periph = (esp_periph_handle_t) pvTimerGetTimerID(tmr);
 
@@ -222,7 +222,7 @@ esp_err_t periph_led_blink(esp_periph_handle_t periph, int gpio_num, int time_on
     }
     ch->stop = false;
     ch->level = level;
-    esp_periph_start_timer(periph, portTICK_RATE_MS, led_timer_handler);
+    esp_periph_start_timer(periph, portTICK_PERIOD_MS, led_timer_handler);
     return ESP_OK;
 }
 

@@ -94,7 +94,7 @@ static uint16_t s_prepare_handle    = 0;
 static uint8_t *s_prepare_buf       = NULL;
 static int s_prepare_buf_len        = 0;
 static int s_ble_mtu                = BLE_WIFI_CFG_GATTC_MTU_SIZE;
-static xQueueHandle s_msg_queue     = 0;
+static QueueHandle_t s_msg_queue     = 0;
 static EventGroupHandle_t s_send_done = 0;
 
 static uint8_t MANUFACTURER_DATA[4] = { 0x1C, 0x01, 0x01, 0x11 };
